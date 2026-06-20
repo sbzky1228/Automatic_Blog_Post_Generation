@@ -7,22 +7,22 @@
 ## フォルダ構成
 
 ```
-blog_generator/
-├── src/
-│   ├── main.py        # メイン（ここを実行する）
-│   ├── generator.py   # 記事生成ロジック
-│   ├── prompts.py     # プロンプト管理
-│   └── config.py      # 設定管理
-├── docs/
-│   ├── requirements.md   # 要求仕様書
-│   ├── basic_design.md   # 基本設計書
-│   └── detailed_design.md # 詳細設計書
-├── output/            # 生成記事の保存先（自動作成）
-├── genres.json        # ジャンル一覧（自由に編集OK）
-├── requirements.txt   # 依存ライブラリ
-├── .env               # APIキー設定（自分で作成）
-├── .env.example       # .envのサンプル
-└── README.md
+Automatic_Blog_Post_Generation/
+├── .env                 # APIキー設定（自分で作成）
+├── .env.example         # .envのサンプル
+├── Automatic_Blog_Post_Generation.spec  # PyInstaller 用 spec
+├── basic_design.md
+├── config.py            # 設定管理
+├── detailed_design.md
+├── dist/                # PyInstaller ビルド出力
+├── generator.py         # 記事生成ロジック
+├── genres.json          # ジャンル一覧（自由に編集OK）
+├── main.py              # メイン実行ファイル
+├── prompts.py           # プロンプト管理
+├── README.md
+├── requirements.md
+├── requirements.txt     # 依存ライブラリ
+└── build/               # PyInstaller ビルドの一時出力
 ```
 
 ---
@@ -31,48 +31,66 @@ blog_generator/
 
 ### 1. ライブラリのインストール
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
 ```
 
 ### 2. APIキーの設定
 
 `.env.example` をコピーして `.env` を作成し、APIキーを設定します。
 
-```bash
-cp .env.example .env
+```powershell
+copy .env.example .env
 ```
 
 `.env` を開いて編集：
-```
+
+```text
 ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxx
 ```
 
 > APIキーは https://console.anthropic.com/ から取得できます。
 
+
+### 3. 依存関係を最新版に更新したい場合（任意）
+
+```powershell
+python -m pip install -U -r requirements.txt
+```
+
 ---
 
 ## 実行方法
 
-```bash
-cd src
+```powershell
 python main.py
 ```
+
+PyInstaller で実行ファイルを作成した場合は、`dist` フォルダ内の `Automatic_Blog_Post_Generation.exe` を使って実行します。
+
+```powershell
+dist\Automatic_Blog_Post_Generation.exe
+```
+
+---
+
+## output フォルダについて
+
+- `python main.py` で実行した場合：このリポジトリのルートに `output` フォルダが作成されます
+- PyInstaller で作成した実行ファイルから実行した場合：実行ファイルの隣に `output` フォルダが作成されます
 
 ---
 
 ## 使い方の流れ
 
-```
 1. ジャンルを番号で選択
 2. テーマを入力（例：「Pythonで副業を始める方法」）
 3. ターゲット読者を番号で選択
 4. 文体・トーンを番号で選択
 5. 目標文字数を番号で選択
 6. SEOキーワードを入力（任意）
-7. 確認後、AIが記事を自動生成（30秒〜2分）
-8. output/ フォルダに .txt で保存される
-```
+7. 確認後、AIが記事を自動生成（数十秒〜数分）
+8. `output/` フォルダに `.txt` で保存される
 
 ---
 
@@ -95,7 +113,8 @@ output/article_20260619_103000_Pythonで副業を始める方.txt
 ```
 
 ファイル先頭にメタ情報が記載されます：
-```
+
+```text
 # テーマ名
 
 ジャンル      : テクノロジー・IT
@@ -111,5 +130,5 @@ SEOキーワード : Python、副業
 ## 注意事項
 
 - インターネット接続が必要です
-- APIの利用料金はAnthropicの料金体系に従います
-- `.env` は絶対にGitにコミットしないでください
+- APIの利用料金は Anthropic の料金体系に従います
+- `.env` は絶対に Git にコミットしないでください

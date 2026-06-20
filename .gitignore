@@ -29,6 +29,8 @@ venv/
 .DS_Store
 build/
 dist/
+output/
+*.log
 
 # --- Test/Cache ---
 .pytest_cache/
