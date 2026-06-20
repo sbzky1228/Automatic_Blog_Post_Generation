@@ -1,0 +1,12 @@
+[
+  { "id": "general",  "label": "ブログ全般" },
+  { "id": "tech",     "label": "テクノロジー・IT" },
+  { "id": "cooking",  "label": "料理・グルメ" },
+  { "id": "travel",   "label": "旅行・おでかけ" },
+  { "id": "beauty",   "label": "美容・ファッション" },
+  { "id": "health",   "label": "健康・フィットネス" },
+  { "id": "money",    "label": "お金・副業" },
+  { "id": "hobby",    "label": "趣味・エンタメ" },
+  { "id": "business", "label": "ビジネス・キャリア" },
+  { "id": "life",     "label": "ライフスタイル" }
+]
